@@ -9,7 +9,9 @@ Scope notes:
 ## Unreleased
 
 ### Changed
-- Verified against WordPress 7.2 Beta 1 (`7.2-beta1-64674`): PHPUnit passes single-site (224 tests) and multisite (240 tests), and the authors field renders, searches, saves, and reloads in 7.2's new DataForm post sidebar. Core's own Author field stays hidden there, because the REST `wp:action-assign-author` link is still removed. The README `Tested up to` bump waits for 7.2 RC.
+- README declares `Tested up to: WordPress 7.2`. Verified against 7.2 final (2026-12-18): PHPUnit passes single-site (224 tests) and multisite (240 tests), and in a browser the authors field adds a co-author, saves, and reloads in the DataForm post sidebar; the front end and feeds credit both authors.
+- Unit Tests workflow adds a WordPress 7.2 lane on PHP 8.3 alongside the 6.6 matrix and the nightly lane.
+- Verified against WordPress 7.2 Beta 1 (`7.2-beta1-64674`): PHPUnit passes single-site (224 tests) and multisite (240 tests), and the authors field renders, searches, saves, and reloads in 7.2's new DataForm post sidebar. Core's own Author field stays hidden there, because the REST `wp:action-assign-author` link is still removed.
 - Unit Tests workflow adds a WordPress nightly lane on PHP 8.3, so pull requests catch upcoming-release breakage without waiting for the weekly nightly run.
 
 ## 2026-03-15
