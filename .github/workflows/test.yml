@@ -22,7 +22,10 @@ jobs:
         wp:
           - '6.6'
         include:
-          # Upcoming release (WordPress trunk, currently 7.2 beta).
+          # Current release, matching README "Tested up to".
+          - php: '8.3'
+            wp: '7.2'
+          # Upcoming release (WordPress trunk, currently 7.3 alpha).
           - php: '8.3'
             wp: 'nightly'
       fail-fast: false
@@ -67,6 +70,11 @@ jobs:
       if: matrix.wp == 'nightly'
       run: |
         composer require --dev --update-with-all-dependencies --prefer-dist roots/wordpress="dev-main" roots/wordpress-no-content="dev-main" wp-phpunit/wp-phpunit="dev-master"
+
+    - name: Switch to WordPress 7.2
+      if: matrix.wp == '7.2'
+      run: |
+        composer require --dev --update-with-all-dependencies --prefer-dist roots/wordpress="~7.2.0" roots/wordpress-no-content="~7.2.0" wp-phpunit/wp-phpunit="~7.2.0"
 
     - name: Run the tests
       run: |
